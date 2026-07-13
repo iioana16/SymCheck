@@ -1,0 +1,125 @@
+.container {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; 
+  padding-top: 0rem;
+  animation: popIn 0.5s ease forwards;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.95) translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.register-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 1rem 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  background: white;
+  transition: box-shadow 0.3s ease;
+  margin-bottom: 2rem;
+}
+
+.register-card:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.register-card ion-card-header {
+  margin-bottom: 1rem;
+}
+
+.logo {
+    max-width: 120px;
+    margin: 0 auto 1rem auto;
+    display: block;
+  }
+
+.error-message {
+  background: #ffe0e0;
+  color: #c00;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: default;
+}
+
+.error-message ion-icon {
+  cursor: pointer;
+}
+
+form.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+ion-input.register-input {
+  width: 100%;
+  text-align: left;
+}
+
+.validation-error {
+  color: #c00;
+  font-size: 0.8rem;
+  margin-top: -0.75rem;
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+/* Butonul de submit register */
+ion-button.register-button {
+  border-radius: 5px;
+  height: 50px;
+  font-size: 1rem;
+  width: 100%;            
+  font-weight: 600;
+  text-transform: none;
+  background-color: #3880ff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 1rem;
+  display: flex;           
+  align-items: center;
+  justify-content: center;
+}
+
+ion-button.register-button:disabled {
+  background-color: #a4c1ff;
+  cursor: not-allowed;
+}
+
+ion-button.register-button:hover {
+  background-color: #2a6ee5;
+}
+
+/* Butonul pentru show/hide password */
+ion-button.password-toggle {
+  --padding-start: 0;
+  --padding-end: 0;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .register-card {
+    max-width: 100%;
+    margin: 1rem;
+    padding: 1rem;
+  }
+}

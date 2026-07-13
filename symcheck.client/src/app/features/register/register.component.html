@@ -1,0 +1,111 @@
+<ion-content class="ion-padding">
+  <div class="container">
+    <ion-card class="register-card">
+      <img src="assets/doctor-consultation.png" alt="Logo" class="logo"/>
+      
+      <ion-card-header>
+        <ion-card-title>Register</ion-card-title>
+        <ion-card-subtitle>Create your account</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div *ngIf="errorMsg" class="error-message">
+          {{ errorMsg }}
+          <ion-icon name="close" (click)="errorMsg = ''"></ion-icon>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="register-form">
+
+          <ion-input
+            formControlName="name"
+            label="Name"
+            labelPlacement="floating"
+            fill="outline"
+            type="text"
+            required
+            class="register-input">
+          </ion-input>
+          <div *ngIf="form.get('name')?.touched && form.get('name')?.invalid" class="validation-error">
+            Name is required (min 2 chars).
+          </div>
+
+          <ion-input
+            formControlName="email"
+            label="Email"
+            labelPlacement="floating"
+            fill="outline"
+            type="email"
+            required
+            class="register-input">
+          </ion-input>
+          <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid" class="validation-error">
+            Enter a valid email.
+          </div>
+
+          <ion-input
+            formControlName="password"
+            label="Password"
+            labelPlacement="floating"
+            fill="outline"
+            [type]="showPassword ? 'text' : 'password'"
+            required
+            class="register-input">
+            <ion-button
+                fill="clear"
+                slot="end"
+                *ngIf="getPasswordNotEmpty('password')"
+                aria-label="Show/hide password"
+                (click)="togglePasswordVisibility('password')"
+                class="password-toggle">
+                <ion-icon
+                slot="icon-only"
+                [name]="showPassword ? 'eye-off' : 'eye'">
+                </ion-icon>
+            </ion-button>
+          </ion-input>
+          <div *ngIf="form.get('password')?.touched && form.get('password')?.errors" class="validation-error">
+            <div *ngIf="form.get('password')?.errors?.['required']">Password is required.</div>
+            <div *ngIf="form.get('password')?.errors?.['minlength']">Minimum length is 8 characters.</div>
+            <div *ngIf="form.get('password')?.errors?.['passwordComplexity']">
+                Include uppercase, lowercase, number & symbol (ex: P@ssw0rd)
+            </div>
+          </div>
+
+          <ion-input
+            formControlName="repeatPassword"
+            label="Repeat Password"
+            labelPlacement="floating"
+            fill="outline"
+            [type]="showRepeatPassword ? 'text' : 'password'"
+            required
+            class="register-input">
+            <ion-button
+                fill="clear"
+                slot="end"
+                *ngIf="getPasswordNotEmpty('repeatPassword')"
+                aria-label="Show/hide password"
+                (click)="togglePasswordVisibility('repeatPassword')"
+                class="password-toggle">
+                <ion-icon
+                slot="icon-only"
+                [name]="showRepeatPassword ? 'eye-off' : 'eye'">
+                </ion-icon>
+            </ion-button>
+          </ion-input>
+          <div *ngIf="form.get('repeatPassword')?.touched && form.hasError('passwordsMismatch')" class="validation-error">
+            Passwords do not match.
+          </div>
+
+          <ion-button
+            expand="block"
+            type="submit"
+            color="primary"
+            [disabled]="form.invalid"
+            class="register-button">
+            Register
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

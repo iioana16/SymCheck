@@ -1,0 +1,687 @@
+.chat-page {
+  --background: #f5f7fb;
+  --padding-top: 1px;
+}
+
+.chat-container {
+  display: flex;
+  height: 100%;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 280px;
+  background: white;
+  padding: 15px;
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+}
+
+.conversation-list {
+  margin-top: 15px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.conversation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.conversation:hover, .conversation.active {
+  background: #f0f4ff;
+}
+
+.conversation-text {
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+}
+
+.conversation-date {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-top: 2px;
+}
+
+.delete-icon {
+  font-size: 20px;
+  color: #aaa;
+}
+
+.delete-icon:hover {
+  color: #ff3b30;
+}
+
+/* CHAT AREA */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  position: relative;
+}
+
+.disclaimer {
+  background: #fff3cd;
+  color: #856404;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 15px;
+  border: 1px solid #ffeaa7;
+}
+
+/* Empty State */
+.empty-state {
+  margin: auto;
+  text-align: center;
+  color: #777;
+}
+
+.empty-state ion-icon {
+  font-size: 64px;
+  margin-bottom: 12px;
+}
+
+/* Messages */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 120px;
+}
+
+.message {
+  max-width: 70%;
+  padding: 14px 18px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.user {
+  background: var(--ion-color-primary);
+  color: white;
+  margin-left: auto;
+  border-bottom-right-radius: 4px;
+}
+
+.bot {
+  background: white;
+  border: 1px solid #e0e0e0;
+  margin-right: auto;
+  border-bottom-left-radius: 4px;
+}
+
+.ai-title {
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  margin-bottom: 8px;
+}
+
+.recommendation {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  font-size: 13.5px;
+  color: #d32f2f;
+}
+
+.timestamp {
+  display: block;
+  margin-top: 8px;
+  font-size: 11.5px;
+  opacity: 0.65;
+  text-align: right;
+}
+
+.bot .timestamp {
+  text-align: left;
+}
+
+/* Input Area */
+.input-area {
+  position: sticky;
+  bottom: 0;
+  background: #f5f7fb;
+  padding: 15px 0 10px;
+  border-top: 1px solid #ddd;
+  z-index: 10;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+ion-input {
+  flex: 1;
+  background: white;
+  border-radius: 12px;
+  --padding-start: 16px;
+  height: 44px;
+}
+
+/* Chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.severity-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.severity-selector {
+  display: flex;
+  gap: 5px;
+}
+
+.severity-dot {
+  font-size: 20px;
+  color: #c0c0c0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.severity-dot.active {
+  transform: scale(1.35);
+}
+
+/* Severity Colors */
+ion-chip[color="light"]   { background: #bae6fd; color: #0c4a6e; }
+ion-chip[color="primary"] { background: #0369a1; color: white; }
+ion-chip[color="dark"]    { background: #1e40af; color: white; }
+
+.no-results {
+  color: #888;
+  font-style: italic;
+  padding: 8px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+}
+
+
+/* bot */
+/* ================= BOT UI ================= */
+
+.bot {
+  background: white;
+  border-radius: 22px;
+  padding: 20px;
+  border: 1px solid #e7ecf5;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+.bot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 12px;
+}
+
+.ai-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e40af;
+}
+
+.urgency {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.urgency.low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.urgency.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.urgency.high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.bot-intro {
+  margin-bottom: 18px;
+}
+
+.assistant-message {
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+  padding: 12px 14px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.assistant-subtitle {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.symptoms-summary {
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.symptom-tags {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.symptom-tags.compact {
+  gap: 6px;
+}
+
+.symptom-tag.small {
+  padding: 4px 10px;
+  font-size: 12px;
+  background: #e0f2fe;
+  color: #075985;
+  border-radius: 999px;
+}
+
+.symptom-tag.small small {
+  opacity: 0.7;
+  margin-left: 4px;
+}
+
+.prediction-card {
+  background: #f8fafc;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 18px;
+  border: 1px solid #e2e8f0;
+}
+
+.prediction-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.disease-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.confidence-text {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.confidence-circle {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.progress-wrapper {
+  width: 100%;
+  height: 10px;
+  background: #dbeafe;
+  border-radius: 999px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #1e40af);
+  border-radius: 999px;
+}
+
+.disease-description {
+  color: #334155;
+  line-height: 1.6;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+}
+
+.precautions ul {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.precautions li {
+  margin-bottom: 6px;
+  color: #475569;
+  font-size: 13px;
+}
+
+.read-more {
+  margin-top: 14px;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.details-panel {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #dbeafe;
+}
+
+.detail-block {
+  margin-bottom: 14px;
+}
+
+.detail-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1e293b;
+}
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detail-tags span {
+  background: white;
+  border: 1px solid #dbeafe;
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+.followup-box {
+  margin-top: 18px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.followup-question {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: #1e3a8a;
+}
+
+.followup-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.medical-warning {
+  margin-top: 20px;
+  padding: 12px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+  color: #9a3412;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* USER MESSAGE CONTAINER */
+.user {
+  background: #eff6ff; /* very light blue */
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+/* TITLES */
+.user-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 4px;
+}
+
+.user-subtitle {
+  font-size: 12.5px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+/* CHIPS WRAPPER */
+.user-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* CHIP BASE */
+.symptom-chip {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  min-width: 110px;
+  transition: 0.2s ease;
+  border: 1px solid transparent;
+}
+
+/* TEXT INSIDE CHIP */
+.symptom-chip .name {
+  font-weight: 600;
+}
+
+.symptom-chip .severity {
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+/* timestamp */
+.user .timestamp {
+  display: block;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+
+/* URGENCY */
+/* BASE */
+.urgency-banner {
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+  border: 1px solid;
+}
+
+/* TITLE */
+.urgency-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+/* LOW (verde) */
+.urgency-banner.low {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #166534;
+}
+
+/* MEDIUM (galben) */
+.urgency-banner.medium {
+  background: #fef9c3;
+  border-color: #fde047;
+  color: #92400e;
+}
+
+/* HIGH / SEVERE (roșu) */
+.urgency-banner.high {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+
+
+
+/* ================= FOLLOW-UP CARD ================= */
+
+.followup-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+  border: 1px solid #dbeafe;
+  border-left: 4px solid #3b82f6;
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 14px;
+  margin-bottom: 14px;
+  box-shadow:
+    0 4px 14px rgba(59, 130, 246, 0.08),
+    0 1px 3px rgba(0,0,0,0.05);
+
+  animation: fadeInUp 0.35s ease;
+}
+
+/* HEADER */
+
+.followup-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.followup-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff6ff;
+  border-radius: 12px;
+
+  color: #2563eb;
+  font-size: 22px;
+}
+
+.followup-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.followup-subtitle {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* QUESTION */
+
+.followup-question {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #1e293b;
+
+  background: rgba(255,255,255,0.75);
+  border-radius: 12px;
+
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.symptom-highlight {
+  font-weight: 700;
+  color: #2563eb;
+  text-transform: lowercase;
+}
+
+/* ACTIONS */
+
+.followup-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* BUTTONS */
+
+.followup-btn {
+  flex: 1;
+  font-weight: 600;
+  --border-radius: 12px;
+  height: 42px;
+}
+
+/* YES */
+
+.yes-btn {
+  --background: #16a34a;
+  --background-hover: #15803d;
+  --box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2);
+}
+
+/* NO */
+
+.no-btn {
+  --border-color: #cbd5e1;
+  --color: #475569;
+}
+
+/* ANIMATION */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

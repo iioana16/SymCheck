@@ -1,0 +1,528 @@
+[
+  {
+    "disease": "Fungal infection",
+    "symptoms": [
+      "Dischromic patches",
+      "Nodal skin eruptions",
+      "Itching",
+      "Skin rash"
+    ]
+  },
+  {
+    "disease": "Allergy",
+    "symptoms": [
+      "Continuous sneezing",
+      "Chills",
+      "Watering from eyes",
+      "Shivering"
+    ]
+  },
+  {
+    "disease": "Gerd",
+    "symptoms": [
+      "Vomiting",
+      "Acidity",
+      "Chest pain",
+      "Stomach pain",
+      "Cough",
+      "Ulcers on tongue"
+    ]
+  },
+  {
+    "disease": "Chronic cholestasis",
+    "symptoms": [
+      "Loss of appetite",
+      "Vomiting",
+      "Itching",
+      "Nausea",
+      "Abdominal pain",
+      "Yellowish skin",
+      "Yellowing of eyes"
+    ]
+  },
+  {
+    "disease": "Drug reaction",
+    "symptoms": [
+      "Itching",
+      "Skin rash",
+      "Burning micturition",
+      "Stomach pain",
+      "Spotting urination"
+    ]
+  },
+  {
+    "disease": "Peptic ulcer diseae",
+    "symptoms": [
+      "Loss of appetite",
+      "Vomiting",
+      "Abdominal pain",
+      "Passage of gases",
+      "Indigestion",
+      "Internal itching"
+    ]
+  },
+  {
+    "disease": "Aids",
+    "symptoms": [
+      "Extra marital contacts",
+      "High fever",
+      "Patches in throat",
+      "Muscle wasting"
+    ]
+  },
+  {
+    "disease": "Diabetes",
+    "symptoms": [
+      "Restlessness",
+      "Weight loss",
+      "Irregular sugar level",
+      "Increased appetite",
+      "Blurred and distorted vision",
+      "Polyuria",
+      "Excessive hunger",
+      "Fatigue",
+      "Lethargy",
+      "Obesity"
+    ]
+  },
+  {
+    "disease": "Gastroenteritis",
+    "symptoms": [
+      "Dehydration",
+      "Sunken eyes",
+      "Diarrhoea",
+      "Vomiting"
+    ]
+  },
+  {
+    "disease": "Bronchial asthma",
+    "symptoms": [
+      "Mucoid sputum",
+      "High fever",
+      "Fatigue",
+      "Cough",
+      "Family history",
+      "Breathlessness"
+    ]
+  },
+  {
+    "disease": "Hypertension",
+    "symptoms": [
+      "Loss of balance",
+      "Lack of concentration",
+      "Headache",
+      "Chest pain",
+      "Dizziness"
+    ]
+  },
+  {
+    "disease": "Migraine",
+    "symptoms": [
+      "Irritability",
+      "Acidity",
+      "Headache",
+      "Blurred and distorted vision",
+      "Depression",
+      "Excessive hunger",
+      "Indigestion",
+      "Stiff neck",
+      "Visual disturbances"
+    ]
+  },
+  {
+    "disease": "Cervical spondylosis",
+    "symptoms": [
+      "Neck pain",
+      "Loss of balance",
+      "Back pain",
+      "Weakness in limbs",
+      "Dizziness"
+    ]
+  },
+  {
+    "disease": "Paralysis (brain hemorrhage)",
+    "symptoms": [
+      "Weakness of one body side",
+      "Headache",
+      "Vomiting",
+      "Altered sensorium"
+    ]
+  },
+  {
+    "disease": "Jaundice",
+    "symptoms": [
+      "Weight loss",
+      "Vomiting",
+      "Itching",
+      "Dark urine",
+      "Abdominal pain",
+      "High fever",
+      "Fatigue",
+      "Yellowish skin"
+    ]
+  },
+  {
+    "disease": "Malaria",
+    "symptoms": [
+      "Vomiting",
+      "Nausea",
+      "Headache",
+      "Diarrhoea",
+      "Chills",
+      "High fever",
+      "Muscle pain",
+      "Sweating"
+    ]
+  },
+  {
+    "disease": "Chicken pox",
+    "symptoms": [
+      "Mild fever",
+      "Loss of appetite",
+      "Itching",
+      "Red spots over body",
+      "Swelled lymph nodes",
+      "Malaise",
+      "Headache",
+      "Skin rash",
+      "High fever",
+      "Fatigue",
+      "Lethargy"
+    ]
+  },
+  {
+    "disease": "Dengue",
+    "symptoms": [
+      "Vomiting",
+      "Loss of appetite",
+      "Nausea",
+      "Red spots over body",
+      "Malaise",
+      "Headache",
+      "Back pain",
+      "Chills",
+      "Skin rash",
+      "High fever",
+      "Muscle pain",
+      "Fatigue",
+      "Joint pain",
+      "Pain behind the eyes"
+    ]
+  },
+  {
+    "disease": "Typhoid",
+    "symptoms": [
+      "Vomiting",
+      "Nausea",
+      "Diarrhoea",
+      "Headache",
+      "Abdominal pain",
+      "Chills",
+      "Toxic look (typhos)",
+      "High fever",
+      "Constipation",
+      "Belly pain",
+      "Fatigue"
+    ]
+  },
+  {
+    "disease": "Hepatitis a",
+    "symptoms": [
+      "Mild fever",
+      "Vomiting",
+      "Dark urine",
+      "Nausea",
+      "Loss of appetite",
+      "Diarrhoea",
+      "Abdominal pain",
+      "Muscle pain",
+      "Yellowish skin",
+      "Yellowing of eyes",
+      "Joint pain"
+    ]
+  },
+  {
+    "disease": "Hepatitis b",
+    "symptoms": [
+      "Dark urine",
+      "Itching",
+      "Loss of appetite",
+      "Yellow urine",
+      "Malaise",
+      "Receiving blood transfusion",
+      "Abdominal pain",
+      "Receiving unsterile injections",
+      "Fatigue",
+      "Yellowish skin",
+      "Yellowing of eyes",
+      "Lethargy"
+    ]
+  },
+  {
+    "disease": "Hepatitis c",
+    "symptoms": [
+      "Loss of appetite",
+      "Nausea",
+      "Fatigue",
+      "Yellowish skin",
+      "Yellowing of eyes",
+      "Family history"
+    ]
+  },
+  {
+    "disease": "Hepatitis d",
+    "symptoms": [
+      "Vomiting",
+      "Dark urine",
+      "Nausea",
+      "Loss of appetite",
+      "Abdominal pain",
+      "Fatigue",
+      "Yellowish skin",
+      "Yellowing of eyes",
+      "Joint pain"
+    ]
+  },
+  {
+    "disease": "Hepatitis e",
+    "symptoms": [
+      "Stomach bleeding",
+      "Vomiting",
+      "Dark urine",
+      "Nausea",
+      "Loss of appetite",
+      "Acute liver failure",
+      "Abdominal pain",
+      "High fever",
+      "Fatigue",
+      "Yellowish skin",
+      "Coma",
+      "Yellowing of eyes",
+      "Joint pain"
+    ]
+  },
+  {
+    "disease": "Alcoholic hepatitis",
+    "symptoms": [
+      "Vomiting",
+      "Distention of abdomen",
+      "Abdominal pain",
+      "History of alcohol consumption",
+      "Swelling of stomach",
+      "Fluid overload",
+      "Yellowish skin"
+    ]
+  },
+  {
+    "disease": "Tuberculosis",
+    "symptoms": [
+      "Weight loss",
+      "Mild fever",
+      "Blood in sputum",
+      "Vomiting",
+      "Loss of appetite",
+      "Swelled lymph nodes",
+      "Malaise",
+      "Chest pain",
+      "Chills",
+      "High fever",
+      "Fatigue",
+      "Cough",
+      "Yellowing of eyes",
+      "Phlegm",
+      "Sweating",
+      "Breathlessness"
+    ]
+  },
+  {
+    "disease": "Common cold",
+    "symptoms": [
+      "Continuous sneezing",
+      "Redness of eyes",
+      "Sinus pressure",
+      "Swelled lymph nodes",
+      "Malaise",
+      "Headache",
+      "Congestion",
+      "Runny nose",
+      "Chest pain",
+      "Chills",
+      "High fever",
+      "Throat irritation",
+      "Muscle pain",
+      "Fatigue",
+      "Cough",
+      "Phlegm",
+      "Loss of smell"
+    ]
+  },
+  {
+    "disease": "Pneumonia",
+    "symptoms": [
+      "Fast heart rate",
+      "Malaise",
+      "Chest pain",
+      "Chills",
+      "High fever",
+      "Fatigue",
+      "Cough",
+      "Rusty sputum",
+      "Phlegm",
+      "Sweating",
+      "Breathlessness"
+    ]
+  },
+  {
+    "disease": "Dimorphic hemmorhoids(piles)",
+    "symptoms": [
+      "Irritation in anus",
+      "Pain in anal region",
+      "Bloody stool",
+      "Constipation",
+      "Pain during bowel movements"
+    ]
+  },
+  {
+    "disease": "Heart attack",
+    "symptoms": [
+      "Chest pain",
+      "Vomiting",
+      "Sweating",
+      "Breathlessness"
+    ]
+  },
+  {
+    "disease": "Varicose veins",
+    "symptoms": [
+      "Cramps",
+      "Prominent veins on calf",
+      "Swollen blood vessels",
+      "Fatigue",
+      "Bruising",
+      "Swollen legs",
+      "Obesity"
+    ]
+  },
+  {
+    "disease": "Hypothyroidism",
+    "symptoms": [
+      "Abnormal menstruation",
+      "Irritability",
+      "Cold hands and feets",
+      "Mood swings",
+      "Weight gain",
+      "Brittle nails",
+      "Depression",
+      "Puffy face and eyes",
+      "Fatigue",
+      "Enlarged thyroid",
+      "Swollen extremeties",
+      "Lethargy",
+      "Dizziness"
+    ]
+  },
+  {
+    "disease": "Hyperthyroidism",
+    "symptoms": [
+      "Restlessness",
+      "Weight loss",
+      "Abnormal menstruation",
+      "Fast heart rate",
+      "Irritability",
+      "Diarrhoea",
+      "Mood swings",
+      "Excessive hunger",
+      "Muscle weakness",
+      "Fatigue",
+      "Sweating"
+    ]
+  },
+  {
+    "disease": "Hypoglycemia",
+    "symptoms": [
+      "Irritability",
+      "Vomiting",
+      "Nausea",
+      "Headache",
+      "Palpitations",
+      "Blurred and distorted vision",
+      "Excessive hunger",
+      "Slurred speech",
+      "Drying and tingling lips",
+      "Fatigue",
+      "Anxiety",
+      "Sweating"
+    ]
+  },
+  {
+    "disease": "Osteoarthristis",
+    "symptoms": [
+      "Neck pain",
+      "Hip joint pain",
+      "Painful walking",
+      "Swelling joints",
+      "Joint pain",
+      "Knee pain"
+    ]
+  },
+  {
+    "disease": "Arthritis",
+    "symptoms": [
+      "Painful walking",
+      "Swelling joints",
+      "Muscle weakness",
+      "Stiff neck",
+      "Movement stiffness"
+    ]
+  },
+  {
+    "disease": "(vertigo) paroymsal positional vertigo",
+    "symptoms": [
+      "Vomiting",
+      "Loss of balance",
+      "Spinning movements",
+      "Nausea",
+      "Headache",
+      "Unsteadiness"
+    ]
+  },
+  {
+    "disease": "Acne",
+    "symptoms": [
+      "Blackheads",
+      "Pus filled pimples",
+      "Scurring",
+      "Skin rash"
+    ]
+  },
+  {
+    "disease": "Urinary tract infection",
+    "symptoms": [
+      "Foul smell of urine",
+      "Continuous feel of urine",
+      "Burning micturition",
+      "Bladder discomfort"
+    ]
+  },
+  {
+    "disease": "Psoriasis",
+    "symptoms": [
+      "Skin peeling",
+      "Skin rash",
+      "Inflammatory nails",
+      "Silver like dusting",
+      "Small dents in nails",
+      "Joint pain"
+    ]
+  },
+  {
+    "disease": "Impetigo",
+    "symptoms": [
+      "Yellow crust ooze",
+      "Blister",
+      "Skin rash",
+      "High fever",
+      "Red sore around nose"
+    ]
+  }
+]

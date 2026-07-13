@@ -1,0 +1,22 @@
+<ion-content>
+  <div class="profile-wrapper">
+    <ion-card class="profile-card" *ngIf="user">
+      <ion-card-header>
+        <ion-card-title color="light"><h3><b>User Information</b></h3></ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="info-item"><strong>Name:</strong> {{ user.displayName || 'N/A' }}</p>
+        <p class="info-item"><strong>Email:</strong> {{ user.email || 'N/A' }}</p>
+      </ion-card-content>
+      <ion-button
+        expand="block"
+        color="primary"
+        (click)="logout()"
+        class="logout-btn"
+      >
+        <ion-icon name="log-out-outline" slot="start"></ion-icon> Logout
+      </ion-button>
+    </ion-card>
+    <div *ngIf="!user" class="no-user">Please log in to view your profile.</div>
+  </div>
+</ion-content>

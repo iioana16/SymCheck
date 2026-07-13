@@ -1,0 +1,61 @@
+<ion-content class="ion-padding">
+  <div class="container">
+    <ion-card class="login-card">
+      <img src="assets/doctor-consultation.png" alt="Logo" class="logo"/>
+
+      <ion-card-header>
+        <ion-card-title>Sign In</ion-card-title>
+        <ion-card-subtitle>Hi there! Nice to see you again.</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div *ngIf="errorMsg" class="error-message">
+          {{ errorMsg }}
+          <ion-icon name="close" (click)="errorMsg = ''"></ion-icon>
+        </div>
+
+        <form class="login-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+          <ion-input
+            formControlName="email"
+            label="Email"
+            labelPlacement="floating"
+            fill="outline"
+            type="email">
+          </ion-input>
+
+          <ion-input
+            formControlName="password"
+            label="Password"
+            labelPlacement="floating"
+            fill="outline"
+            [type]="showPassword ? 'text' : 'password'">
+            
+            <ion-button
+              fill="clear"
+              slot="end"
+              *ngIf="passwordNotEmpty"
+              aria-label="Show/hide password"
+              (click)="togglePasswordVisibility()">
+              <ion-icon
+                slot="icon-only"
+                [name]="showPassword ? 'eye-off' : 'eye'"
+                aria-hidden="true">
+              </ion-icon>
+            </ion-button>
+          </ion-input>
+
+
+          <ion-button expand="block" type="submit" class="login-button" color="primary" [disabled]="form.invalid">
+            Sign In
+          </ion-button>
+        </form>
+
+        <ion-button expand="block" fill="outline" class="google-button" (click)="signInWithGoogle()">
+          <img src="assets/google.png" class="google-icon" />&nbsp;
+          Continue with Google
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

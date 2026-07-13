@@ -1,0 +1,258 @@
+.disease-page {
+  --background: #f5f7fb;
+  --padding-top: 0 !important;
+}
+
+/* container */
+.disease-container {
+  max-width: 1700px;
+  margin: auto;
+
+  padding:
+    20px
+    24px
+    40px;
+}
+
+/* HERO */
+.hero-card {
+  border-radius: 28px;
+
+  margin-bottom: 28px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(var(--ion-color-primary-rgb), 0.12),
+      rgba(255,255,255,0.95)
+    );
+
+  backdrop-filter: blur(8px);
+
+  border:
+    1px solid rgba(255,255,255,0.4);
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.08);
+}
+
+.hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-content h1 {
+  font-size: 2.4rem;
+
+  margin-bottom: 12px;
+
+  color: var(--ion-color-primary);
+
+  font-weight: 800;
+
+  letter-spacing: -1px;
+}
+
+.hero-content p {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+/* SEARCH */
+ion-searchbar {
+  --background: white;
+
+  --border-radius: 18px;
+
+  --box-shadow:
+    0 4px 14px rgba(0,0,0,0.06);
+
+  padding-top: 10px;
+}
+
+/* STATS */
+.stats {
+  margin-top: 12px;
+}
+
+/* GRID */
+.disease-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(380px, 1fr));
+
+  gap: 24px;
+}
+
+/* CARD */
+.disease-card {
+  border-radius: 26px;
+
+  background: rgba(255,255,255,0.92);
+
+  backdrop-filter: blur(8px);
+
+  border:
+    1px solid rgba(255,255,255,0.5);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.06);
+
+  overflow: hidden;
+}
+
+.disease-card:hover {
+  transform:
+    translateY(-6px);
+
+  box-shadow:
+    0 14px 34px rgba(var(--ion-color-primary-rgb), 0.16);
+}
+
+/* title */
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+ion-card-title {
+  font-size: 1.45rem;
+
+  color: var(--ion-color-primary);
+
+  font-weight: 800;
+
+  letter-spacing: -0.5px;
+
+  flex: 1;
+}
+
+/* sections */
+.section {
+  margin-top: 20px;
+}
+
+.section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--ion-color-primary);
+
+  margin-bottom: 10px;
+
+  font-size: 1rem;
+}
+
+.section p {
+  color: #555;
+
+  line-height: 1.7;
+
+  font-size: 0.96rem;
+}
+
+/* chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+ion-chip {
+  --border-radius: 14px;
+
+  font-weight: 500;
+}
+
+/* precautions */
+.precautions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.precaution-item {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f8faff,
+      #ffffff
+    );
+
+  padding: 12px 14px;
+
+  border-radius: 14px;
+
+  border-left:
+    4px solid var(--ion-color-primary);
+
+  transition: 0.2s ease;
+}
+
+.precaution-item:hover {
+  transform: translateX(4px);
+}
+
+.precaution-item ion-icon {
+  color: var(--ion-color-primary);
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+/* EMPTY */
+.empty-state {
+  text-align: center;
+
+  padding: 100px 20px;
+
+  color: #777;
+}
+
+.empty-state ion-icon {
+  font-size: 60px;
+  margin-bottom: 10px;
+  color: var(--ion-color-primary);
+}
+
+.empty-state h2 {
+  margin-bottom: 10px;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+
+  .disease-container {
+    padding: 14px;
+  }
+
+  .disease-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content h1 {
+    font-size: 1.7rem;
+  }
+
+  .hero-card {
+    border-radius: 20px;
+  }
+
+  .disease-card {
+    border-radius: 20px;
+  }
+}

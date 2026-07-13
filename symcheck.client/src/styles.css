@@ -1,0 +1,26 @@
+:root {
+  --ion-color-primary: #0054e9;
+  --ion-color-primary-rgb: 0, 84, 233;
+  --ion-color-primary-contrast: #fff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #004acd;
+  --ion-color-primary-tint: #1a65eb;
+}
+
+html, body, ion-app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+ion-content {
+  --padding-top: 88px;
+}
+
+ion-header.custom-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+}

@@ -1,0 +1,149 @@
+<ion-content class="ion-padding">
+
+  <!-- Loader -->
+  <div *ngIf="isLoading" class="loading">
+    <ion-spinner name="dots"></ion-spinner>
+    <p>Loading predictions...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error-msg">
+    {{ error }}
+  </div>
+
+  <!-- Card cu simptomele selectate -->
+  <ion-card *ngIf="!isLoading && predictions.length > 0" class="card-symptoms card-center">
+
+    <div class="global-disclaimer">
+    ⚠️ This AI tool is for educational purposes only. Not a medical diagnosis.
+    </div>
+
+    <ion-card-header>
+      <ion-card-title class="symptoms-title">
+        Selected Symptoms
+      </ion-card-title>
+
+      <ion-card-subtitle>
+        <ion-chip color="primary" *ngFor="let symptom of selectedSymptoms">
+          <ion-label>{{ symptom }}</ion-label>
+        </ion-chip>
+      </ion-card-subtitle>
+    </ion-card-header>
+
+    <p>
+      These symptoms were used to generate possible diagnoses.
+    </p>
+
+    <ion-card-content>
+
+      <!-- 🔥 MESSAGE de la backend -->
+      <div *ngIf="message" style="margin-top: 10px;">
+        <strong>Message:</strong>
+        <p>{{ message }}</p>
+      </div>
+
+      <!-- ⚠️ URGENCY -->
+      <div *ngIf="urgency" style="margin-top: 10px;">
+        <strong>Urgency:</strong>
+        <p>
+          <span [ngClass]="urgency.level">
+            {{ urgency.level | uppercase }}
+          </span>
+        </p>
+        <p>{{ urgency.message }}</p>
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Card titlu -->
+  <ion-card *ngIf="!isLoading && selectedSymptoms.length > 0" class="card-symptoms card-center">
+    <ion-card-header>
+      <ion-card-title class="symptoms-title">Top 3 possible diagnoses</ion-card-title>
+    </ion-card-header>
+  </ion-card>
+
+  <!-- Carduri cu fiecare predicție -->
+  <ion-card *ngFor="let prediction of predictions" class="card-prediction card-center">
+    <ion-card-header>
+      <ion-card-title color="primary">{{ prediction.disease }}</ion-card-title>
+      <ion-card-subtitle>
+        Match: {{ prediction.explanation.matchedSymptoms.length }} of {{ selectedSymptoms.length }} symptoms matched
+      </ion-card-subtitle>
+    </ion-card-header>
+
+    <div>
+      <p><strong>Matched symptoms:</strong></p>
+      <ion-chip *ngFor="let s of prediction.explanation.matchedSymptoms">
+        {{ s }}
+      </ion-chip>
+    </div>
+
+    <ion-card-content>
+      <p><strong>Confidence:</strong> {{ prediction.confidence | number:'1.0-2' }}%</p>
+
+      <div *ngIf="prediction.description">
+        <p class="desc"><strong>Description:</strong> {{ prediction.description }}</p>
+      </div>
+
+      <div *ngIf="prediction.precautions?.length">
+        <p><strong>Precautions:</strong></p>
+        <ul class="precautions-list">
+          <li *ngFor="let precaution of prediction.precautions">• {{ precaution }}</li>
+        </ul>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- Card cu grafice -->
+  <ion-card class="chart-card card-center" *ngIf="!isLoading && selectedSymptoms.length > 0">
+    <ion-card-header>
+      <ion-card-title color="primary">Visual Analysis</ion-card-title>
+      <ion-card-subtitle>Based on your selected symptoms</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="chart-wrapper">
+        <!-- Bar Chart -->
+        <div class="chart-section bar-chart">
+          <h3>Top Disease Probabilities</h3>
+          <canvas baseChart
+                  [data]="barChartData"
+                  [options]="barChartOptions"
+                  [type]="barChartType">
+          </canvas>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Card cu grafice -->
+  <ion-card class="chart-card card-center" *ngIf="!isLoading && selectedSymptoms.length > 0">
+    <ion-card-header>
+      <ion-card-title color="primary">Visual Analysis</ion-card-title>
+      <ion-card-subtitle>Based on your selected symptoms</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="chart-wrapper">
+        <!-- Pie Chart -->
+        <div class="chart-section pie-chart">
+          <h3>Symptoms Match per Disease</h3>
+          <canvas baseChart
+                  [data]="pieChartData"
+                  [options]="pieChartOptions"
+                  [type]="pieChartType">
+          </canvas>
+          <ul class="custom-legend">
+            <li *ngFor="let p of predictions">
+              {{ p.disease }}: {{ p.explanation.matchedSymptoms.length }}/{{ selectedSymptoms.length }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+
+</ion-content>

@@ -1,0 +1,31 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+
+# Angular
+node_modules/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs
+*.log
+
+# Environment
+.env
+
+# Firebase Keys
+SymCheck.Server/Keys/
+symcheck.client/src/app/environment/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

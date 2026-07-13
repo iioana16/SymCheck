@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "symcheck.client\\symcheck.client.esproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "SymCheck.Server\\SymCheck.Server.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

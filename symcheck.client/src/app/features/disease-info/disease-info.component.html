@@ -1,0 +1,156 @@
+<ion-content class="disease-page">
+
+  <div class="disease-container">
+
+    <!-- HERO -->
+    <ion-card class="hero-card">
+
+      <ion-card-content>
+
+        <div class="hero-content">
+
+          <div>
+
+            <h1>
+              Disease Information
+            </h1>
+
+            <p>
+              Learn more about diseases, symptoms and recommended precautions.
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- SEARCH -->
+        <ion-searchbar
+          [(ngModel)]="searchQuery"
+          (ionInput)="filterDiseases()"
+          placeholder="Search disease..."
+          debounce="200">
+        </ion-searchbar>
+
+        <!-- STATS -->
+        <div class="stats">
+
+          <ion-badge color="primary">
+            {{ filteredDiseases.length }} Diseases
+          </ion-badge>
+
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+    <!-- EMPTY -->
+    <div *ngIf="filteredDiseases.length === 0"
+         class="empty-state">
+
+      <ion-icon name="search-outline"></ion-icon>
+
+      <h2>No diseases found</h2>
+
+      <p>
+        Try searching for another disease.
+      </p>
+
+    </div>
+
+    <!-- DISEASE LIST -->
+    <div class="disease-grid">
+
+      <ion-card
+        *ngFor="let d of filteredDiseases"
+        class="disease-card">
+
+        <ion-card-header>
+
+          <div class="title-row">
+
+            <ion-card-title>
+              {{ d.disease }}
+            </ion-card-title>
+
+            <ion-badge color="primary">
+              {{ d.symptoms.length }} Symptoms
+            </ion-badge>
+
+          </div>
+
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <!-- DESCRIPTION -->
+          <div class="section">
+
+            <h3>
+              <ion-icon name="document-text-outline"></ion-icon>
+              Description
+            </h3>
+
+            <p>
+              {{ d.description }}
+            </p>
+
+          </div>
+
+          <!-- SYMPTOMS -->
+          <div class="section">
+
+            <h3>
+              <ion-icon name="medkit-outline"></ion-icon>
+              Symptoms
+            </h3>
+
+            <div class="chips">
+
+              <ion-chip
+                color="primary"
+                *ngFor="let s of d.symptoms">
+
+                {{ s }}
+
+              </ion-chip>
+
+            </div>
+
+          </div>
+
+          <!-- PRECAUTIONS -->
+          <div class="section">
+
+            <h3>
+              <ion-icon name="shield-checkmark-outline"></ion-icon>
+              Precautions
+            </h3>
+
+            <div class="precautions">
+
+              <div
+                *ngFor="let p of d.precautions"
+                class="precaution-item">
+
+                <ion-icon name="checkmark-circle-outline"></ion-icon>
+
+                <span>
+                  {{ p }}
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </ion-card-content>
+
+      </ion-card>
+
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,342 @@
+<ion-content class="home-page">
+
+  <!-- BACKGROUND -->
+  <div class="background-glow glow-left"></div>
+  <div class="background-glow glow-right"></div>
+
+  <div class="home-container">
+
+    <!-- HERO -->
+    <section class="hero-section">
+
+      <div class="hero-left">
+
+        <div class="hero-badge">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          AI Medical Assistant
+        </div>
+
+        <h1>
+          Understand your symptoms with AI-powered healthcare insights
+        </h1>
+
+        <p class="hero-description">
+          Analyze symptoms, receive possible condition predictions,
+          urgency evaluation and interactive medical guidance.
+        </p>
+
+        <div class="hero-actions">
+
+          <!-- QUICK PREDICT -->
+          <ion-button
+            size="large"
+            class="primary-btn"
+            routerLink="/predict">
+
+            <ion-icon
+              slot="start"
+              name="pulse-outline">
+            </ion-icon>
+
+            Quick Predict
+
+          </ion-button>
+
+          <!-- CONSULTATION -->
+          <ion-button
+            size="large"
+            fill="outline"
+            class="secondary-btn"
+            (click)="continueConsultation()">
+
+            <ion-icon
+              slot="start"
+              name="chatbubble-ellipses-outline">
+            </ion-icon>
+
+            {{
+              lastConsultation
+              ? 'Continue Consultation'
+              : 'Start Consultation'
+            }}
+
+          </ion-button>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+      <div class="hero-right">
+
+        <div class="medical-circle">
+
+          <div class="pulse-ring"></div>
+          <div class="pulse-ring delay"></div>
+
+          <ion-icon name="medkit-outline"></ion-icon>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- QUICK ACTIONS -->
+    <section class="cards-section">
+
+      <div class="section-header">
+        Quick Access
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- QUICK PREDICT -->
+        <div class="feature-card blue"
+             routerLink="/predict">
+
+          <div class="card-top">
+
+            <div class="card-icon">
+              <ion-icon name="pulse-outline"></ion-icon>
+            </div>
+
+            <div class="card-badge">
+              FAST
+            </div>
+
+          </div>
+
+          <div class="card-title">
+            Quick Predict
+          </div>
+
+          <div class="card-description">
+            Instant symptom prediction without consultation flow.
+          </div>
+
+        </div>
+
+        <!-- CONSULTATION -->
+        <div class="feature-card purple"
+             (click)="continueConsultation()">
+
+          <div class="card-top">
+
+            <div class="card-icon">
+              <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+            </div>
+
+            <div class="card-badge">
+              AI CHAT
+            </div>
+
+          </div>
+
+          <div class="card-title">
+
+            {{
+              lastConsultation
+              ? 'Continue Consultation'
+              : 'Start Consultation'
+            }}
+
+          </div>
+
+          <div class="card-description">
+
+            {{
+              lastConsultation
+              ? 'Resume your latest AI medical discussion.'
+              : 'Start your first AI consultation.'
+            }}
+
+          </div>
+
+        </div>
+
+        <!-- DISEASE LIBRARY -->
+        <div class="feature-card green"
+             routerLink="/disease-info">
+
+          <div class="card-top">
+
+            <div class="card-icon">
+              <ion-icon name="library-outline"></ion-icon>
+            </div>
+
+            <div class="card-badge">
+              INFO
+            </div>
+
+          </div>
+
+          <div class="card-title">
+            Disease Library
+          </div>
+
+          <div class="card-description">
+            Explore diseases, symptoms and precautions.
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-section">
+
+      <div class="section-header">
+        Your Health Insights
+      </div>
+
+      <!-- OVERVIEW -->
+      <div class="overview-grid">
+
+        <div class="overview-card">
+          <div class="overview-number">
+            {{ totalConsultations }}
+          </div>
+
+          <div class="overview-label">
+            Total Consultations
+          </div>
+        </div>
+
+        <div class="overview-card">
+          <div class="overview-number">
+            {{ topSymptoms.length ? topSymptoms[0].name : '-' }}
+          </div>
+
+          <div class="overview-label">
+            Most Frequent Symptom
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CHARTS -->
+      <div class="charts-grid">
+
+        <!-- SYMPTOMS -->
+        <div class="chart-card">
+
+          <div class="chart-title">
+            Most Experienced Symptoms
+          </div>
+
+          <canvas
+            baseChart
+            [data]="{
+              labels: symptomChartLabels,
+              datasets: symptomChartData
+            }"
+            [type]="'bar'">
+
+          </canvas>
+
+        </div>
+
+        <!-- URGENCY -->
+        <div class="chart-card">
+
+          <div class="chart-title">
+            Urgency Distribution
+          </div>
+
+          <canvas
+            baseChart
+            [data]="{
+              labels: urgencyChartLabels,
+              datasets: urgencyChartData
+            }"
+            [type]="'doughnut'">
+
+          </canvas>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="steps-section">
+
+      <div class="section-header">
+        How It Works
+      </div>
+
+      <div class="steps-grid">
+
+        <div class="step-card">
+
+          <div class="step-number">
+            1
+          </div>
+
+          <h3>Add Symptoms</h3>
+
+          <p>
+            Select symptoms and severity levels.
+          </p>
+
+        </div>
+
+        <div class="step-card">
+
+          <div class="step-number">
+            2
+          </div>
+
+          <h3>AI Analysis</h3>
+
+          <p>
+            AI evaluates possible conditions and urgency.
+          </p>
+
+        </div>
+
+        <div class="step-card">
+
+          <div class="step-number">
+            3
+          </div>
+
+          <h3>Receive Guidance</h3>
+
+          <p>
+            View recommendations and follow-up insights.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- DISCLAIMER -->
+    <section class="disclaimer-box">
+
+      <ion-icon name="warning-outline"></ion-icon>
+
+      <div>
+
+        <div class="disclaimer-title">
+          Medical Disclaimer
+        </div>
+
+        <p>
+          This AI system provides informational guidance only and
+          does not replace professional medical diagnosis.
+        </p>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</ion-content>

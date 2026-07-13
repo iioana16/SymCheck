@@ -1,0 +1,129 @@
+<ion-content class="ion-padding">
+  <div class="home-container two-columns">
+
+    <!-- LEFT SIDE: Informational card -->
+    <ion-card class="info-card">
+      <ion-card-header>
+        <ion-card-title class="info-title">Welcome to <span class="highlight">SymCheck</span></ion-card-title>
+        <ion-card-subtitle class="info-subtitle">Your AI-powered health assistant</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="subtitle">
+          SymCheck helps you detect potential health conditions based on your selected symptoms using a machine learning model trained on real data.
+        </p>
+
+        <div class="section">
+          <h3><ion-icon name="help-circle-outline"></ion-icon> How it works</h3>
+          <ul>
+            <li>Search and select your symptoms.</li>
+            <li>Our AI matches your input with known medical patterns.</li>
+            <li>You’ll receive a possible condition and precautions to follow.</li>
+          </ul>
+        </div>
+
+        <div class="section example-box">
+          <h3><ion-icon name="medical-outline"></ion-icon> Example</h3>
+          <p>
+            Symptoms selected: <code>headache</code>, <code>fever</code>, <code>nausea</code><br>
+            <strong>Possible diagnosis:</strong> <span class="diagnosis">&nbsp;Flu</span><br>
+            <strong>Match:</strong>  3 of your 3 selected symptoms match symptoms of this condition.<br>
+            <strong>About:</strong> The flu is a contagious respiratory illness caused by influenza viruses. It usually causes fever, fatigue, and body aches.
+          </p>
+
+          <p class="precautions">
+            <strong>Recommended actions:</strong> Rest, stay hydrated, and monitor symptoms for changes.
+          </p>
+        </div>
+        </ion-card-content>
+      </ion-card>
+
+    <!-- RIGHT SIDE: Symptom selection -->
+    <ion-card class="symptom-card">
+      <ion-card-header>
+        <ion-card-title class="card-title">Select Symptoms
+                    
+          <div class="info-tooltip-wrapper">
+            <ion-icon
+              name="information-circle-outline"
+              class="info-icon"
+              tabindex="0"
+            ></ion-icon>
+            <div class="tooltip-box">
+              Select at least 3 symptoms to get an accurate prediction of possible conditions.
+            </div>
+          </div>
+
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-button expand="block" fill="outline" routerLink="/consultation">
+        💬 Open Consultation Chat
+      </ion-button>
+
+      <!-- Buton Predict + mesaj validare -->
+      <div class="predict-section">
+          <!-- ✅ Buton activ doar dacă sunt cel puțin 3 simptome -->
+          <ion-button 
+            color="primary"
+            [disabled]="selectedSymptoms.length < 3"
+            (click)="goToResultPage()"
+            expand="block"
+            size="medium">
+            Predict Condition
+          </ion-button>
+
+          <!-- ❗Afișează mesaj dacă sunt sub 3 -->
+          <p *ngIf="selectedSymptoms.length > 0 && selectedSymptoms.length < 3" style="color: var(--ion-color-danger); font-size: 0.9rem; margin-top: 8px;">
+            Please select at least 3 symptoms to continue.
+          </p>
+      </div>      
+
+      <ion-card-content>
+
+        <ion-searchbar
+          [(ngModel)]="searchQuery"
+          (ionClear)="onClear()"
+          (ngModelChange)="onSearchChange()"
+          placeholder="Search symptoms..."
+          debounce="200">
+        </ion-searchbar>
+
+        <!-- Buton Show All / Hide Symptoms -->
+        <div style="text-align: center; margin: 1rem 0;">
+          <ion-button (click)="toggleShowAll()" size="small" fill="outline" color="primary">
+            {{ showAll ? 'Hide Symptoms' : 'Show All Symptoms' }}
+          </ion-button>
+        </div>
+
+        <div class="selected-symptoms" *ngIf="selectedSymptoms.length > 0">
+          <h3>Selected:</h3>
+          <ion-chip
+            color="primary"
+            *ngFor="let symptom of selectedSymptoms">
+            {{ symptom }}
+            <ion-icon name="close-circle" (click)="removeSymptom(symptom)"></ion-icon>
+          </ion-chip>
+        </div>
+
+        <br>
+
+        <!-- Lista simptome filtrate, afișată mereu când avem filteredSymptoms -->
+        <div class="symptom-list" *ngIf="filteredSymptoms.length > 0">
+          <ion-chip
+            *ngFor="let symptom of filteredSymptoms"
+            (click)="selectSymptom(symptom)">
+            {{ symptom }}
+          </ion-chip>
+        </div>
+
+        <!-- Mesaj când căutarea nu dă rezultate -->
+        <div class="symptom-list" *ngIf="searchQuery && filteredSymptoms.length === 0">
+          No symptoms found matching your search.
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+</ion-content>

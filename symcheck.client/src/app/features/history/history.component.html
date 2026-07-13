@@ -1,0 +1,65 @@
+<ion-content>
+  <div class="content-wrapper">
+    <h1><b>Prediction History</b></h1>
+
+    <ion-spinner *ngIf="isLoading" class="loading-spinner" name="crescent"></ion-spinner>
+
+    <div *ngIf="error" class="error-text">
+      {{ error }}
+    </div>
+
+    <div *ngIf="!isLoading && !error && history.length === 0" class="no-results">
+      No history entries found.<br>
+    </div>
+
+    <div class="card-list" *ngIf="!isLoading && !error && history.length > 0">
+
+      <ion-searchbar [(ngModel)]="searchTerm" placeholder="Search by disease..." (ionChange)="filterAndSort()" (ionInput)="filterAndSort()" >
+        <ion-select slot="end" [(ngModel)]="sortAscending" (ionChange)="filterAndSort()" interface="popover" style="width: 120px; --padding-start: 8px;">
+          <ion-select-option [value]="true">Oldest</ion-select-option>
+          <ion-select-option [value]="false">Newest</ion-select-option>
+        </ion-select>
+      </ion-searchbar>
+      <div *ngIf="filteredHistory.length === 0 && !isLoading && !error" class="no-results">No results found.</div>
+
+      <ion-card class="history-card" *ngFor="let entry of filteredHistory; let i = index">
+        <ion-card-header>
+          <ion-card-title class="card-title">{{ formatDate(entry.timestamp) }}</ion-card-title>
+          <ion-card-subtitle class="card-subtitle">Symptoms: {{ entry.symptoms.join(', ') }}</ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+          <ion-accordion-group>
+            <ion-accordion *ngFor="let prediction of entry.predictions">
+              <ion-item slot="header" (click)="toggleDetails(prediction)">
+                <ion-label>{{ prediction.disease }} ({{ prediction.confidence | number:'1.0-2' }}%)</ion-label>
+                <ion-icon class="toggle-icon" [ngClass]="{'expanded': prediction.showDetails}" slot="end"></ion-icon>
+              </ion-item>
+
+              <div class="accordion-content" slot="content">
+                <div class="prediction-item">
+                  <p>Confidence: {{ prediction.confidence | number:'1.0-2' }}%</p>
+                  <div class="probability-bar">
+                    <div class="probability-fill" [style.width.%]="prediction.confidence"></div>
+                  </div>
+                  <p>Matched symptoms: {{ prediction.explanation.matchedSymptoms.length }} of {{ entry.symptoms.length }}</p>
+                  <p><strong>Matched symptoms:</strong> {{ prediction.explanation.matchedSymptoms.join(', ') }}</p>
+                  <p><strong>Description:</strong> {{ prediction.description || 'N/A' }}</p>
+                  <p><strong>Precautions:</strong></p>
+                  <ul class="precautions-list" *ngIf="prediction.precautions && prediction.precautions.length > 0">
+                    <li *ngFor="let precaution of prediction.precautions">{{ precaution }}</li>
+                  </ul>
+                  <p *ngIf="!prediction.precautions || prediction.precautions.length === 0">None listed.</p>
+                </div>
+              </div>
+            </ion-accordion>
+          </ion-accordion-group>
+
+          <ion-button color="primary" (click)="openEntryPdf(entry)">
+            📄 Open PDF
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

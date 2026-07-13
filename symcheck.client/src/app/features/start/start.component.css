@@ -1,0 +1,292 @@
+.landing-content {
+  --background: #f5faff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem 1rem;
+  padding-top: 88px;
+  min-height: calc(100vh - 88px);
+}
+
+.landing-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.left-side,
+.right-side {
+  text-align: center;
+}
+
+.logo-img {
+  width: 200px;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #555;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.card-info {
+  background: #eaf4ff;
+  padding: 2rem;
+  border-radius: 16px;
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.card-info:hover {
+  box-shadow: 0 4px 16px rgba(var(--ion-color-primary-rgb), 0.6);
+}
+
+.info-icon {
+  font-size: 2rem;
+  color: #3880ff;
+  margin-bottom: 0.5rem;
+}
+
+.right-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.start-button {
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.login-link {
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.login-link a {
+  color: #3880ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.disclaimer {
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #777;
+  background-color: #fff3cd;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+  border-left: 4px solid #ffc107;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  word-wrap: break-word;
+}
+
+/* TELEFON */
+@media (max-width: 767px) {
+  
+  ion-content.landing-content {
+    --padding-top: 20px !important; 
+  }
+
+  .left-side h1 {
+    margin-top: 0.3rem;   
+    margin-bottom: 0.25rem; 
+  }
+
+  .left-side .subtitle {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  .card-info {
+    margin-top: -25px;        
+    margin-bottom: 1rem; 
+    padding-top: 20px !important; 
+    max-height: 250px; 
+    max-width: 400px;
+    overflow-y: auto; 
+    padding: 0.5rem;
+  }
+
+  .card-info p {
+    margin-top: 0.25rem; 
+    margin-bottom: 0.5rem; 
+  }
+
+  ion-button.start-button {
+    --background: #3880ff;
+    --background-hover: #2c6be0;
+    --color: white;
+    --border-radius: 999px;
+    --box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    width: auto;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-align: center;
+    display: inline-block;
+  }
+
+  ion-button.start-button:hover {
+    --background: #2c6be0;
+    --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .disclaimer {
+    margin-top: 1rem !important;
+    font-size: 0.8rem;
+    padding: 1rem;
+    line-height: 1.5;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    text-align: center;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 768px) {
+  .landing-grid {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4rem;
+    max-width: 90vw;
+    margin: 0 auto;
+  }
+
+  .left-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 50%;
+    padding-left: 5rem;
+  }
+
+  .left-side p {
+    justify-content: left;
+    text-align: center;
+  }
+
+  .right-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 50%;
+  }
+
+  .logo-img {
+    width: 270px;
+    margin-bottom: 1rem;
+    margin-left:7rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .subtitle {
+    font-size: 1.4rem;
+    max-width: 500px;
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+  }
+
+  .card-info {
+    background: #eaf4ff;
+    padding: 2.5rem;
+    border-radius: 16px;
+    color: #333;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  ion-button.start-button {
+    --background: #3880ff;
+    --background-hover: #2c6be0;
+    --color: #fff;
+    --border-radius: 999px;
+    --padding-start: 2rem;
+    --padding-end: 2rem;
+    --padding-top: 1rem;
+    --padding-bottom: 1rem;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: none;
+    width: auto;
+    height: auto;
+    line-height: 1;
+    letter-spacing: 0;
+    margin-bottom: 1rem;
+    
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    will-change: transform;
+  }
+
+  ion-button.start-button:hover {
+    --background: #2c6be0;
+    transform: translateY(-3px) scale(1.03);
+    --box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  }
+
+  ion-button.start-button:active {
+    transform: translateY(0px) scale(0.98);
+    --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  .login-link {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .login-link a {
+    color: #3880ff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+}
+
+

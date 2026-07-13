@@ -1,0 +1,405 @@
+<ion-content class="chat-page">
+
+  <div class="chat-container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <ion-button expand="block" fill="outline"
+        (click)="newChat()">
+        + New Chat
+      </ion-button>
+
+      <div class="conversation-list">
+        <div *ngFor="let c of consultations; let i = index"
+             class="conversation"
+             [class.active]="selectedConsultation?.id === c.id"
+             (click)="selectConsultation(c)">
+
+          <div class="conversation-text">
+            💬 Conversation {{ consultations.length - i }}
+            <div class="conversation-date">
+              {{ formatMessageDateTime(c.lastUpdated || c.LastUpdated) }}
+            </div>
+          </div>
+
+          <ion-icon name="trash-outline"
+                    class="delete-icon"
+                    (click)="deleteConversation(c, $event)">
+          </ion-icon>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- CHAT AREA -->
+    <div class="chat-area">
+
+      <!-- DISCLAIMER -->
+      <div class="disclaimer">
+        <small>
+          ⚠️ <strong>Medical Disclaimer:</strong> This AI tool provides preliminary guidance only. 
+          It is not a substitute for professional medical diagnosis or treatment. 
+          Always consult a qualified healthcare professional.
+        </small>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div *ngIf="!selectedConsultation || !selectedConsultation.steps?.length" class="empty-state">
+        <ion-icon name="chatbubbles-outline"></ion-icon>
+        <p>Start a conversation by adding your symptoms below 👇</p>
+      </div>
+
+      <!-- MESSAGES -->
+      <div class="messages" *ngIf="selectedConsultation">
+
+        <div *ngFor="let msg of messages">
+
+          <!-- USER MESSAGE -->
+          <div class="message user" *ngIf="msg.type === 'user'">
+
+            <div class="user-title">
+              Me
+            </div>
+
+            <div class="user-subtitle">
+              These are the symptoms currently experienced:
+            </div>
+
+            <div class="user-chips">
+              <ion-chip *ngFor="let s of msg.symptoms"
+                        [color]="getSeverityColor(s.severity)"
+                        class="severity-chip">
+
+                <span>{{ s.name }}</span>
+
+                <div class="severity-selector">
+
+                  <span class="severity-dot"
+                        [class.active]="s.severity === 1">●</span>
+
+                  <span class="severity-dot"
+                        [class.active]="s.severity === 2">●</span>
+
+                  <span class="severity-dot"
+                        [class.active]="s.severity === 3">●</span>
+
+                </div>
+
+              </ion-chip>
+            </div>
+
+            <small class="timestamp">
+              {{ formatMessageDateTime(msg.timestamp) }}
+            </small>
+          </div>
+         
+
+          <!-- BOT MESSAGE -->
+          <div class="message bot" *ngIf="msg.type === 'bot'">
+
+            <!-- HEADER -->
+            <div class="bot-header">
+              <div class="ai-title">
+                AI Health Assistant
+              </div>
+            </div>
+
+            <!-- ASSISTANT MESSAGE -->
+            <div class="bot-intro">
+              <div class="assistant-message" *ngIf="msg.message">
+                {{ msg.message }}
+              </div>
+
+              <div class="assistant-subtitle">
+                Based on the reported symptoms, these are the most likely conditions:
+              </div>
+            </div>
+
+            <!-- URGENCY BOX -->
+            <div class="urgency-banner"
+              *ngIf="msg.urgency"
+              [ngClass]="msg.urgency.level?.toLowerCase()?.trim()">
+
+              <div class="urgency-title">
+                {{ msg.urgency.level }}
+              </div>
+
+              {{ msg.urgency.message }}
+            </div>
+
+            <!-- USER SYMPTOMS -->
+            <div class="symptoms-summary" *ngIf="msg.symptoms?.length">
+
+              <div class="section-title">
+                Reported symptoms
+              </div>
+
+              <div class="symptom-tags compact">
+                <span class="symptom-tag small"
+                      *ngFor="let s of msg.symptoms"
+                      [ngClass]="getSeverityColor(s.severity)">
+
+                  {{ s.name }}
+
+                  <small *ngIf="s.severity > 1">
+                    • {{ s.severity }}/3
+                  </small>
+
+                </span>
+              </div>
+              
+            </div>
+
+            <!-- PREDICTIONS -->
+            <div class="prediction-card"
+                *ngFor="let p of msg.predictions">
+
+              <!-- TOP -->
+              <div class="prediction-top">
+                <div>
+                  <div class="disease-name">
+                    {{ p.disease }}
+                  </div>
+
+                  <div class="confidence-text">
+                    Confidence score
+                  </div>
+                </div>
+
+                <div class="confidence-circle">
+                  {{ p.confidence | number:'1.0-0' }}%
+                </div>
+              </div>
+
+              <!-- PROGRESS -->
+              <div class="progress-wrapper">
+                <div class="progress-bar"
+                    [style.width.%]="p.confidence">
+                </div>
+              </div>
+
+              <!-- READ MORE -->
+              <div class="read-more"
+                  (click)="toggleDiseaseDetails(p)">
+
+                {{ p.showDetails ? 'Hide details' : 'Read more' }}
+              </div>
+
+              <!-- DETAILS (ALL CONTENT HERE) -->
+              <div class="details-panel" *ngIf="p.showDetails">
+
+                <!-- DESCRIPTION -->
+                <div class="detail-section" *ngIf="p.description">
+                  <div class="section-title">Description</div>
+                  <div class="disease-description">
+                    {{ p.description }}
+                  </div>
+                </div>
+
+                <!-- PRECAUTIONS -->
+                <div class="detail-section" *ngIf="p.precautions?.length">
+                  <div class="section-title">
+                    Recommended precautions
+                  </div>
+
+                  <ul>
+                    <li *ngFor="let precaution of p.precautions">
+                      {{ precaution }}
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- MATCHED SYMPTOMS -->
+                <div class="detail-section"
+                    *ngIf="p.explanation?.matchedSymptoms?.length">
+
+                  <div class="section-title">
+                    Matched symptoms
+                  </div>
+
+                  <div class="detail-tags">
+                    <span *ngFor="let s of p.explanation.matchedSymptoms">
+                      {{ s }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DISCLAIMER -->
+            <div class="medical-warning">
+
+              ⚠️ This prediction is informational only and should not replace a professional medical consultation.
+
+            </div>
+
+            <small class="timestamp">
+              {{ formatMessageDateTime(msg.timestamp) }}
+            </small>
+          </div>
+
+
+          <!-- Follow-up message -->
+          <div class="followup-card" *ngIf="msg.type === 'bot-followup'">
+            <!-- ICON + TITLE -->
+            <div class="followup-header">
+
+              <div class="followup-icon">
+                <ion-icon name="help-circle-outline"></ion-icon>
+              </div>
+
+              <div>
+                <div class="followup-label">
+                  Additional medical question
+                </div>
+
+                <div class="followup-subtitle">
+                  This answer may improve prediction accuracy
+                </div>
+              </div>
+            </div>
+
+            <!-- QUESTION -->
+            <div class="followup-question">
+              Do you also experience
+              <span class="symptom-highlight">
+                {{ msg.symptom }}
+              </span>
+              ?
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="followup-actions">
+              <ion-button
+                size="small"
+                color="success"
+                class="followup-btn yes-btn"
+                (click)="acceptFollowup(msg.symptom)">
+
+                <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+                Yes
+              </ion-button>
+
+              <ion-button
+                size="small"
+                fill="outline"
+                color="medium"
+                class="followup-btn no-btn"
+                (click)="declineFollowup(msg.symptom)">
+
+                <ion-icon name="close-outline" slot="start"></ion-icon>
+                No
+              </ion-button>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+
+  <!-- FOLLOW UP
+  <div class="followup-box"
+       *ngIf="msg.followUpQuestion">
+
+    <div class="followup-question">
+
+      Do you also experience:
+      <strong>{{ msg.followUpQuestion.symptom }}</strong> ?
+
+    </div>
+
+    <div class="followup-actions">
+
+      <ion-button
+        size="small"
+        color="success"
+        (click)="acceptFollowup(msg.followUpQuestion.symptom)">
+
+        Yes
+
+      </ion-button>
+
+      <ion-button
+        size="small"
+        fill="outline"
+        color="medium">
+
+        No
+
+      </ion-button>
+
+    </div>
+
+  </div> -->
+
+
+
+          
+        
+
+      <!-- INPUT AREA -->
+      <div class="input-area">
+
+        <!-- Search + Predict Button -->
+        <div class="input-row">
+          <ion-input
+            [(ngModel)]="searchQuery"
+            (ngModelChange)="onSearchChange()"
+            placeholder="Search symptoms...">
+          </ion-input>
+          <ion-button color="primary" (click)="sendMessage()" [disabled]="symptoms.length < 3">
+            Predict
+          </ion-button>
+        </div>
+
+        <!-- Toggle Show All -->
+        <div style="text-align: center; margin: 10px 0;">
+          <ion-button size="small" fill="outline" (click)="toggleShowAll()">
+            {{ showAll ? 'Hide Symptoms' : 'Show All Symptoms' }}
+          </ion-button>
+        </div>
+
+        <!-- Selected Symptoms with Severity -->
+        <div class="chips">
+          <ion-chip *ngFor="let s of symptoms" 
+                    [color]="getSeverityColor(s.severity)" 
+                    class="severity-chip">
+
+            <span>{{ s.name }}</span>
+
+            <!-- Severity Selector -->
+            <div class="severity-selector">
+              <span (click)="changeSeverity(s.name, 1); $event.stopImmediatePropagation()" 
+                    class="severity-dot" [class.active]="s.severity === 1">●</span>
+              <span (click)="changeSeverity(s.name, 2); $event.stopImmediatePropagation()" 
+                    class="severity-dot" [class.active]="s.severity === 2">●</span>
+              <span (click)="changeSeverity(s.name, 3); $event.stopImmediatePropagation()" 
+                    class="severity-dot" [class.active]="s.severity === 3">●</span>
+            </div>
+
+            <ion-icon name="close-circle" 
+                      (click)="removeSymptom(s.name); $event.stopImmediatePropagation()">
+            </ion-icon>
+          </ion-chip>
+        </div>
+
+        <!-- Filtered Symptoms -->
+        <div class="chips" *ngIf="filteredSymptoms.length > 0">
+          <ion-chip *ngFor="let s of filteredSymptoms" 
+                    (click)="selectSymptom(s)">
+            {{ s }}
+          </ion-chip>
+        </div>
+
+        <div *ngIf="searchQuery && filteredSymptoms.length === 0" class="no-results">
+          No symptoms found.
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</ion-content>

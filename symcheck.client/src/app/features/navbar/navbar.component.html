@@ -1,0 +1,98 @@
+<ion-header class="custom-navbar">
+  <ion-toolbar class="custom-navbar">
+
+    <div class="navbar-container">
+
+      <!-- Logo -->
+       <div *ngIf="!user">
+        <ion-router-link routerLink="/start" class="logo">Sym<b>Check</b></ion-router-link>
+       </div>
+      
+       <div *ngIf="user">
+        <ion-router-link routerLink="/home" class="logo">Sym<b>Check</b></ion-router-link>
+       </div>
+
+      <div class="spacer"></div>
+
+      <!-- Login / Register -->
+      <div class="auth-section" *ngIf="!user">
+        <ion-button fill="clear" routerLink="/login">
+          <ion-icon slot="start" name="log-in-outline"></ion-icon>
+          Login
+        </ion-button>
+        <ion-button fill="outline" routerLink="/register">
+          <ion-icon slot="start" name="person-add-outline"></ion-icon>
+          Register
+        </ion-button>
+      </div>
+
+      <div class="user-section" *ngIf="user" #dropdownWrapper>
+        <!-- Butonul care toggle-uieste dropdown-ul -->
+        <ion-button fill="clear" (click)="toggleDropdown()" id="userDropdownBtn">
+          <ng-container *ngIf="user.photoURL; else defaultIcon">
+            <ion-avatar slot="start">
+            </ion-avatar>
+          </ng-container>
+          <ng-template #defaultIcon>
+            <ion-icon slot="start" name="person-circle-outline" size="large"></ion-icon>
+          </ng-template>
+          {{ user.displayName }}
+          <ion-icon name="chevron-down-outline" class="toggle-icon" [ngClass]="{'expanded': dropdownOpen}"></ion-icon>
+        </ion-button>
+    </div>
+  </div>
+    
+  </ion-toolbar>
+</ion-header>
+
+<div class="user-dropdown" *ngIf="dropdownOpen">
+    <div class="dropdown-header">Signed in as</div>
+    <div class="dropdown-user-info">
+      <div class="dropdown-user-name">{{ user.displayName || 'User' }}</div>
+      <div class="dropdown-user-email">{{ user.email }}</div>
+    </div>
+
+    <hr class="dropdown-divider" />
+
+    <ion-item button routerLink="/profile" class="dropdown-item custom-ion-item" lines="none">
+      <ion-icon slot="start" name="person-outline"></ion-icon>
+      Profile
+    </ion-item>
+
+    <hr class="dropdown-divider" />
+
+    <ion-item button routerLink="/predict" class="dropdown-item custom-ion-item" lines="none">
+      <ion-icon slot="start" name="clipboard-outline"></ion-icon>
+      Predict
+    </ion-item>
+
+    <hr class="dropdown-divider" />
+
+    <ion-item button routerLink="/history" class="dropdown-item custom-ion-item" lines="none">
+      <ion-icon slot="start" name="bookmark-outline"></ion-icon>
+      History
+    </ion-item>
+
+    <hr class="dropdown-divider" />
+
+    <ion-item button routerLink="/consultation" class="dropdown-item custom-ion-item" lines="none">
+      <ion-icon slot="start" name="chatbubble-outline"></ion-icon>
+      Consultation
+    </ion-item>
+
+    <hr class="dropdown-divider" />
+
+    <ion-item button routerLink="/disease-info" class="dropdown-item custom-ion-item" lines="none">
+      <ion-icon slot="start" name="search-outline"></ion-icon>
+      Disease Explorer
+    </ion-item>
+
+    <hr class="dropdown-divider" />
+
+    <ion-item button (click)="logout()" class="dropdown-item logout custom-ion-item" lines="none">
+      <ion-icon slot="start" name="log-out-outline"></ion-icon>
+      Logout
+    </ion-item>
+</div>
+
+
